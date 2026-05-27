@@ -1,0 +1,35 @@
+@model TP1.Models.Customer
+
+@{
+    ViewData["Title"] = "Ajouter un client";
+}
+
+<h2>➕ Ajouter un client</h2>
+
+<form method="post" action="/Customer/Create">
+    <div style="margin-bottom: 10px;">
+        <label>Nom :</label><br />
+        <input type="text" name="Name" style="width: 300px;" required />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Email :</label><br />
+        <input type="email" name="Email" style="width: 300px;" required />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Type d'abonnement :</label><br />
+        <select name="MembershipTypeId" style="width: 300px;">
+            @foreach (var mt in ViewBag.MembershipTypes)
+            {
+                <option value="@mt.Id">@mt.DurationInMonth mois - @mt.SignUpFee €</option>
+            }
+        </select>
+    </div>
+
+    <br />
+    <div>
+        <button type="submit" style="background-color: green; color: white; padding: 5px 15px;">Ajouter</button>
+        <a href="/Customer/Index">Annuler</a>
+    </div>
+</form>

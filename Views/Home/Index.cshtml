@@ -1,0 +1,134 @@
+﻿@{
+    ViewData["Title"] = "Accueil - Gestion de Films";
+}
+
+<style>
+    .dashboard {
+        font-family: Arial, sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 40px;
+    }
+    
+    .cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+    }
+    
+    .card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        padding: 30px;
+        width: 250px;
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-10px);
+    }
+    
+    .card:nth-child(1) { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .card:nth-child(2) { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .card:nth-child(3) { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+    .card:nth-child(4) { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+    .card:nth-child(5) { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+    
+    .card h3 {
+        color: white;
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+    
+    .card p {
+        color: rgba(255,255,255,0.9);
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    
+    .btn-card {
+        display: inline-block;
+        background-color: white;
+        color: #333;
+        padding: 10px 20px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    
+    .stats {
+        margin-top: 50px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        text-align: center;
+    }
+</style>
+
+<div class="dashboard">
+    <h1>🎬 Gestion de Films</h1>
+    <p class="subtitle">Bienvenue dans votre application de gestion de films</p>
+    
+    <div class="cards-container">
+        <!-- Carte Films -->
+        <div class="card">
+            <h3>🎥 Films</h3>
+            <p>Gérer la liste des films : ajouter, modifier, supprimer</p>
+            <a href="/Movie/Index" class="btn-card">Voir les films →</a>
+        </div>
+        
+        <!-- Carte Genres -->
+        <div class="card">
+            <h3>🏷️ Genres</h3>
+            <p>Gérer les catégories de films</p>
+            <a href="/Genre/Index" class="btn-card">Voir les genres →</a>
+        </div>
+        
+        <!-- Carte Clients -->
+        <div class="card">
+            <h3>👥 Clients</h3>
+            <p>Gérer les clients et leurs abonnements</p>
+            <a href="/Customer/Index" class="btn-card">Voir les clients →</a>
+        </div>
+        
+        <!-- Carte Abonnements -->
+        <div class="card">
+            <h3>⭐ Abonnements</h3>
+            <p>Types d'abonnement et tarifs</p>
+            <a href="/MembershipType/Index" class="btn-card">Voir les abonnements →</a>
+        </div>
+        
+        <!-- Carte Audit -->
+        <div class="card">
+            <h3>📋 Audit</h3>
+            <p>Historique des modifications</p>
+            <a href="/Audit/Index" class="btn-card">Voir l'historique →</a>
+        </div>
+    </div>
+    
+    <div class="stats">
+        <p>📌 Astuce : Utilisez les boutons ci-dessus pour naviguer dans l'application</p>
+        <p>🎯 Fonctionnalités disponibles : CRUD complet, recherche, tri, images</p>
+    </div>
+</div>

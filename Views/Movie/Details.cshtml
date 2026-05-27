@@ -1,0 +1,18 @@
+@model TP1.Models.Movie
+
+<h2>Détails du film</h2>
+
+<p><strong>ID :</strong> @Model.Id</p>
+
+@if (!string.IsNullOrEmpty(Model.ImageFile))
+{
+    <p>
+        <img src="/images/@Model.ImageFile" style="width: 200px;" />
+    </p>
+}
+
+<p><strong>Nom :</strong> @Model.Name</p>
+<p><strong>Date :</strong> @(Model.MovieDateTime?.ToString("dd/MM/yyyy HH:mm") ?? "Non spécifiée")</p>
+
+<br />
+<a href="/Movie/Index">Retour à la liste</a>

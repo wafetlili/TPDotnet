@@ -1,0 +1,17 @@
+@model TP1.Models.Movie
+
+<h2>Modifier le film</h2>
+
+<form method="post" action="/Movie/Edit">
+    <input type="hidden" name="id" value="@Model.Id" />
+    
+    <div>
+        <label>Nom du film :</label><br />
+        <input type="text" name="Name" value="@Model.Name" style="width: 300px;" required />
+    </div>
+    <br />
+    <div>
+        <button type="submit" style="background-color: blue; color: white; padding: 5px 15px;">Sauvegarder</button>
+        <a href="/Movie/Index">Annuler</a>
+    </div>
+</form>

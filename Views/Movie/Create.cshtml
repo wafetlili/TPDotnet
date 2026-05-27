@@ -1,0 +1,16 @@
+@model TP1.Models.Movie
+
+<h2>Ajouter un film</h2>
+
+<form method="post" action="/Movie/Create">
+ @Html.AntiForgeryToken()
+    <div>
+        <label>Nom du film :</label><br />
+        <input type="text" name="Name" style="width: 300px;" required />
+    </div>
+    <br />
+    <div>
+        <button type="submit" style="background-color: green; color: white; padding: 5px 15px;">Ajouter</button>
+        <a href="/Movie/Index">Annuler</a>
+    </div>
+</form>

@@ -1,0 +1,33 @@
+@model IEnumerable<TP1.Models.Genre>
+
+<h2>Liste des genres</h2>
+
+<p>
+    <a href="/Genre/Create" style="background-color: green; color: white; padding: 5px 10px; text-decoration: none;">Ajouter un genre</a>
+        <a href="/Home/Index" style="background-color: gray; color: white; padding: 5px 10px; text-decoration: none;">🏠 Retour à l'accueil</a>
+</p>
+
+<br />
+
+<table border="1" cellpadding="10" style="border-collapse: collapse; width: 100%;">
+    <thead style="background-color: #f0f0f0;">
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                    <a href="/Genre/Edit/@item.Id">Modifier</a> |
+                    <a href="/Genre/Delete/@item.Id">Supprimer</a>
+                 </td>
+             </tr>
+        }
+    </tbody>
+</table>

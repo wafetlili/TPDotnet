@@ -1,0 +1,11 @@
+@model TP1.Models.Genre
+
+<h2>Supprimer le genre</h2>
+
+<p>Voulez-vous supprimer <strong>@Model.Name</strong> ?</p>
+
+<form method="post" action="/Genre/DeleteConf">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" style="background-color: red; color: white; padding: 5px 15px;">Supprimer</button>
+    <a href="/Genre/Index">Annuler</a>
+</form>

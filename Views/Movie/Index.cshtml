@@ -1,0 +1,35 @@
+@{
+    ViewBag.Title = "Liste des films";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Ajouter un film</a>
+        <a href="/Home/Index" style="background-color: gray; color: white; padding: 5px 10px; text-decoration: none;">🏠 Retour à l'accueil</a>
+
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
+                    <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

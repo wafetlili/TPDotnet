@@ -1,0 +1,23 @@
+[
+  {
+    "Id": 100,
+    "Name": "Inception",
+    "ImageFile": "inception.jpg",
+    "MovieDateTime": "2010-07-16T10:00:00",
+    "GenreId": null
+  },
+  {
+    "Id": 101,
+    "Name": "The Matrix",
+    "ImageFile": "matrix.jpg",
+    "MovieDateTime": "1999-03-31T10:00:00",
+    "GenreId": null
+  },
+  {
+    "Id": 102,
+    "Name": "Titanic",
+    "ImageFile": "titanic.jpg",
+    "MovieDateTime": "1997-12-19T10:00:00",
+    "GenreId": null
+  }
+]

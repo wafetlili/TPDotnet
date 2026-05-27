@@ -1,0 +1,30 @@
+@model TP1.Models.MembershipType
+
+@{
+    ViewData["Title"] = "Ajouter un abonnement";
+}
+
+<h2>⭐ Ajouter un type d'abonnement</h2>
+
+<form method="post" action="/MembershipType/Create">
+    <div style="margin-bottom: 10px;">
+        <label>Prix d'adhésion (€) :</label><br />
+        <input type="number" name="SignUpFee" step="0.01" style="width: 300px;" required />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Durée (en mois) :</label><br />
+        <input type="number" name="DurationInMonth" style="width: 300px;" required />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Taux de réduction (%) :</label><br />
+        <input type="number" name="DiscountRate" step="0.01" style="width: 300px;" required />
+    </div>
+
+    <br />
+    <div>
+        <button type="submit" style="background-color: green; color: white; padding: 5px 15px;">Ajouter</button>
+        <a href="/MembershipType/Index">Annuler</a>
+    </div>
+</form>

@@ -1,0 +1,32 @@
+@model TP1.Models.MembershipType
+
+@{
+    ViewData["Title"] = "Modifier l'abonnement";
+}
+
+<h2>✏️ Modifier l'abonnement</h2>
+
+<form method="post" action="/MembershipType/Edit">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div style="margin-bottom: 10px;">
+        <label>Prix d'adhésion (€) :</label><br />
+        <input type="number" name="SignUpFee" value="@Model.SignUpFee" step="0.01" style="width: 300px;" required />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Durée (en mois) :</label><br />
+        <input type="number" name="DurationInMonth" value="@Model.DurationInMonth" style="width: 300px;" required />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Taux de réduction (%) :</label><br />
+        <input type="number" name="DiscountRate" value="@Model.DiscountRate" step="0.01" style="width: 300px;" required />
+    </div>
+
+    <br />
+    <div>
+        <button type="submit" style="background-color: blue; color: white; padding: 5px 15px;">💾 Sauvegarder</button>
+        <a href="/MembershipType/Index">Annuler</a>
+    </div>
+</form>

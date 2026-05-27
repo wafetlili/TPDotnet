@@ -1,0 +1,18 @@
+@model TP1.ViewModels.CustomerMoviesViewModel
+
+@{
+    ViewData["Title"] = "Client et Films";
+}
+
+<h2>Détails du client</h2>
+<p><strong>ID :</strong> @Model.Customer.Id</p>
+<p><strong>Nom :</strong> @Model.Customer.Name</p>
+<p><strong>Email :</strong> @Model.Customer.Email</p>
+
+<h2>Liste des films recommandés</h2>
+<ul>
+    @foreach (var movie in Model.Movies)
+    {
+        <li>@movie.Name</li>
+    }
+</ul>

@@ -1,0 +1,37 @@
+@model TP1.Models.Customer
+
+@{
+    ViewData["Title"] = "Modifier le client";
+}
+
+<h2>✏️ Modifier le client</h2>
+
+<form method="post" action="/Customer/Edit">
+    <input type="hidden" name="id" value="@Model.Id" />
+
+    <div style="margin-bottom: 10px;">
+        <label>Nom :</label><br />
+        <input type="text" name="Name" value="@Model.Name" style="width: 300px;" required />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Email :</label><br />
+        <input type="email" name="Email" value="@Model.Email" style="width: 300px;" required />
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        <label>Type d'abonnement :</label><br />
+        <select name="MembershipTypeId" style="width: 300px;">
+            @foreach (var mt in ViewBag.MembershipTypes)
+            {
+                <option value="@mt.Id" selected="@(mt.Id == Model.MembershipTypeId)">@mt.DurationInMonth mois - @mt.SignUpFee €</option>
+            }
+        </select>
+    </div>
+
+    <br />
+    <div>
+        <button type="submit" style="background-color: blue; color: white; padding: 5px 15px;">💾 Sauvegarder</button>
+        <a href="/Customer/Index">Annuler</a>
+    </div>
+</form>

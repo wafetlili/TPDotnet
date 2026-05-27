@@ -1,0 +1,21 @@
+@model TP1.Models.MembershipType
+
+@{
+    ViewData["Title"] = "Supprimer l'abonnement";
+}
+
+<h2>🗑️ Supprimer l'abonnement</h2>
+
+<p>Voulez-vous supprimer cet abonnement ?</p>
+
+<ul>
+    <li><strong>Prix :</strong> @Model.SignUpFee €</li>
+    <li><strong>Durée :</strong> @Model.DurationInMonth mois</li>
+    <li><strong>Réduction :</strong> @Model.DiscountRate %</li>
+</ul>
+
+<form method="post" action="/MembershipType/DeleteConfirmed">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" style="background-color: red; color: white; padding: 5px 15px;">Supprimer</button>
+    <a href="/MembershipType/Index">Annuler</a>
+</form>

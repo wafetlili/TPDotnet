@@ -1,0 +1,20 @@
+@model TP1.Models.Customer
+
+@{
+    ViewData["Title"] = "Supprimer le client";
+}
+
+<h2>🗑️ Supprimer le client</h2>
+
+<p>Voulez-vous supprimer <strong>@Model.Name</strong> ?</p>
+
+<ul>
+    <li><strong>Email :</strong> @Model.Email</li>
+    <li><strong>Abonnement :</strong> @Model.MembershipType?.DurationInMonth mois</li>
+</ul>
+
+<form method="post" action="/Customer/DeleteConfirmed">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" style="background-color: red; color: white; padding: 5px 15px;">🗑️ Supprimer</button>
+    <a href="/Customer/Index">Annuler</a>
+</form>

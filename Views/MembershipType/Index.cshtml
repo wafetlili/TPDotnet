@@ -1,0 +1,48 @@
+﻿@model IEnumerable<TP1.Models.MembershipType>
+
+@{
+    ViewData["Title"] = "Types d'abonnement";
+}
+
+<h2>⭐ Types d'abonnement</h2>
+
+<p>
+    <a href="/MembershipType/Create" style="background-color: green; color: white; padding: 5px 10px; text-decoration: none;">➕ Ajouter un abonnement</a>
+    <a href="/Home/Index" style="background-color: gray; color: white; padding: 5px 10px; text-decoration: none;">🏠 Retour à l'accueil</a>
+</p>
+
+<br />
+
+@if (!Model.Any())
+{
+    <p style="color: red;">Aucun abonnement trouvé. Veuillez en ajouter !</p>
+}
+else
+{
+    <table border="1" cellpadding="10" style="border-collapse: collapse; width: 100%;">
+        <thead style="background-color: #f0f0f0;">
+            <tr>
+                <th>ID</th>
+                <th>Prix (€)</th>
+                <th>Durée (mois)</th>
+                <th>Réduction (%)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.SignUpFee.ToString("0.00")</td>
+                    <td>@item.DurationInMonth</td>
+                    <td>@item.DiscountRate.ToString("0.00")</td>
+                    <td>
+                        <a href="/MembershipType/Edit/@item.Id">✏️ Modifier</a> |
+                        <a href="/MembershipType/Delete/@item.Id">🗑️ Supprimer</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
